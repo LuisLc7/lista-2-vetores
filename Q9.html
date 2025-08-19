@@ -1,0 +1,68 @@
+<script>
+
+
+
+
+const vetorA = ['1a', '2a', '3a', '4a', '5a', '6a', '7a', '8a', '9a', '10a', '11a', '12a', '13a', '14a', '15a', '16a', '17a', '18a', '19a', '20a'];
+const vetorB = ['1b', '2b', '3b', '4b', '5b', '6b', '7b', '8b', '9b', '10b', '11b', '12b', '13b', '14b', '15b', '16b', '17b', '18b', '19b', '20b'];
+
+console.log(" TROCANDO ELEMENTOS ENTRE VETORES A e B");
+console.log("========================================");
+
+console.log("\n📋 VETORES ORIGINAIS:");
+console.log("A: " + vetorA.join(' '));
+console.log("B: " + vetorB.join(' '));
+
+console.log("\n PROCESSO DE TROCA:");
+for (let i = 0; i < 20; i++) {
+    const j = 19 - i;
+    console.log(`Troca ${i + 1}: A[${i + 1}] (${vetorA[i]}) ↔ B[${j + 1}] (${vetorB[j]})`);
+    
+   
+    const temp = vetorA[i];
+    vetorA[i] = vetorB[j];
+    vetorB[j] = temp;
+}
+
+console.log("\n VETORES APÓS TROCA:");
+console.log("A: " + vetorA.join(' '));
+console.log("B: " + vetorB.join(' '));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

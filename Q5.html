@@ -1,0 +1,100 @@
+<Script>
+// Programa para gerenciar vendas e comissões de vendedores
+
+
+const nomes = ["Ana Silva", "Carlos Santos", "Maria Oliveira", "João Pereira", "Paula Costa", 
+               "Pedro Almeida", "Lucia Rodrigues", "Marcos Souza", "Fernanda Lima", "Ricardo Barbosa"];
+
+const vendas = [15000, 22000, 18000, 9500, 12500, 30000, 8500, 17500, 21000, 12000];
+const percentuaisComissao = [5, 7, 6, 4, 5.5, 8, 3.5, 6.5, 7.5, 4.5];
+
+
+const comissoes = [];
+
+
+for (let i = 0; i < 10; i++) {
+    const comissao = vendas[i] * (percentuaisComissao[i] / 100);
+    comissoes.push(comissao);
+}
+
+
+console.log("=== RELATÓRIO DE COMISSÕES ===");
+console.log("\nNOME DO VENDEDOR\tVALOR A RECEBER");
+console.log("==========================================");
+
+for (let i = 0; i < 10; i++) {
+    console.log(nomes[i] + "\t\tR$ " + comissoes[i].toFixed(2));
+}
+
+
+let totalVendas = 0;
+for (let i = 0; i < 10; i++) {
+    totalVendas += vendas[i];
+}
+console.log("\nTOTAL DE VENDAS: R$ " + totalVendas.toFixed(2));
+
+
+let maiorComissao = comissoes[0];
+let indiceMaior = 0;
+
+for (let i = 1; i < 10; i++) {
+    if (comissoes[i] > maiorComissao) {
+        maiorComissao = comissoes[i];
+        indiceMaior = i;
+    }
+}
+
+
+let menorComissao = comissoes[0];
+let indiceMenor = 0;
+
+for (let i = 1; i < 10; i++) {
+    if (comissoes[i] < menorComissao) {
+        menorComissao = comissoes[i];
+        indiceMenor = i;
+    }
+}
+
+
+console.log("\n=== RESULTADOS FINAIS ===");
+console.log("MAIOR COMISSÃO: " + nomes[indiceMaior] + " - R$ " + maiorComissao.toFixed(2));
+console.log("MENOR COMISSÃO: " + nomes[indiceMenor] + " - R$ " + menorComissao.toFixed(2));
+
+
+console.log("\n=== DETALHAMENTO POR VENDEDOR ===");
+for (let i = 0; i < 10; i++) {
+    console.log(nomes[i] + ":");
+    console.log("  Vendas: R$ " + vendas[i].toFixed(2));
+    console.log("  Comissão: " + percentuaisComissao[i] + "%");
+    console.log("  Valor: R$ " + comissoes[i].toFixed(2));
+    console.log("---------------------------");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</Script>

@@ -1,0 +1,115 @@
+<script>
+
+// Programa para controle de estoque de mercadorias
+
+
+const codigosProdutos = [101, 102, 103, 104, 105, 106, 107, 108, 109, 110];
+const estoqueProdutos = [50, 30, 25, 40, 15, 60, 35, 20, 45, 10];
+
+console.log("=== SISTEMA DE CONTROLE DE ESTOQUE ===");
+console.log("Estoque inicial:");
+for (let i = 0; i < codigosProdutos.length; i++) {
+    console.log("Produto " + codigosProdutos[i] + ": " + estoqueProdutos[i] + " unidades");
+}
+
+console.log("\n=== PROCESSAMENTO DE PEDIDOS ===");
+
+
+const pedidos = [
+    [1, 101, 10],   
+    [2, 103, 5],   
+    [3, 999, 15],   
+    [4, 105, 20], 
+    [5, 102, 8],   
+    [0, 0, 0]       
+];
+
+
+for (let i = 0; i < pedidos.length; i++) {
+    const codigoCliente = pedidos[i][0];
+    const codigoProduto = pedidos[i][1];
+    const quantidade = pedidos[i][2];
+    
+ 
+    if (codigoCliente === 0) {
+        console.log("\nFinalizando programa...");
+        break;
+    }
+    
+    console.log("\nCliente " + codigoCliente + " - Produto " + codigoProduto + " - Qtd: " + quantidade);
+    
+ 
+    let produtoEncontrado = false;
+    let indiceProduto = -1;
+    
+    for (let j = 0; j < codigosProdutos.length; j++) {
+        if (codigosProdutos[j] === codigoProduto) {
+            produtoEncontrado = true;
+            indiceProduto = j;
+            break;
+        }
+    }
+    
+    if (!produtoEncontrado) {
+        console.log("Código inexistente");
+        continue;
+    }
+    
+   
+    if (estoqueProdutos[indiceProduto] >= quantidade) {
+      
+        estoqueProdutos[indiceProduto] -= quantidade;
+        console.log("Pedido atendido. Obrigado e volte sempre!");
+    } else {
+        console.log("Não temos estoque suficiente dessa mercadoria");
+    }
+}
+
+
+console.log("\n=== ESTOQUE ATUALIZADO ===");
+for (let i = 0; i < codigosProdutos.length; i++) {
+    console.log("Produto " + codigosProdutos[i] + ": " + estoqueProdutos[i] + " unidades");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+</script>

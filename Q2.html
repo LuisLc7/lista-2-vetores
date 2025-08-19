@@ -1,0 +1,93 @@
+<script>
+
+
+
+
+let gabarito = ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D'];
+
+
+let numerosAlunos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+let respostasAlunos = [
+    ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D'],
+    ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'A'],
+    ['B', 'B', 'C', 'D', 'A', 'B', 'C', 'D'],
+    ['A', 'B', 'C', 'D', 'B', 'B', 'C', 'D'],
+    ['A', 'A', 'C', 'D', 'A', 'B', 'C', 'D'],
+    ['A', 'B', 'C', 'D', 'A', 'B', 'C', 'C'],
+    ['C', 'B', 'C', 'D', 'A', 'B', 'C', 'D'],
+    ['A', 'B', 'C', 'D', 'A', 'B', 'A', 'D'],
+    ['A', 'B', 'D', 'D', 'A', 'B', 'C', 'D'],
+    ['A', 'B', 'C', 'D', 'A', 'C', 'C', 'D']
+];
+
+
+let notas = [];
+
+
+for (let i = 0; i < 10; i++) {
+    let nota = 0;
+    for (let j = 0; j < 8; j++) {
+        if (respostasAlunos[i][j] === gabarito[j]) {
+            nota = nota + 1;
+        }
+    }
+    notas[i] = nota;
+}
+
+
+let aprovados = 0;
+for (let i = 0; i < 10; i++) {
+    if (notas[i] >= 6) {
+        aprovados++;
+    }
+}
+console.log("=== RESULTADO DA AVALIAÇÃO ===");
+console.log("NÚMERO E NOTA DE CADA ALUNO:");
+for (let i = 0; i < 10; i++) {
+    console.log("Aluno " + numerosAlunos[i] + ": " + notas[i] + " pontos");
+}
+
+console.log("\nPORCENTAGEM DE APROVAÇÃO: " + ((aprovados / 10) * 100).toFixed(1) + "%");
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

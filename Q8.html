@@ -1,0 +1,82 @@
+<script>
+
+
+
+const funcionarios = ["Ana", "Carlos", "Maria", "João", "Paula"];
+const salarios = [1200, 750, 950, 600, 1500];
+const tempos = [3, 7, 6, 2, 8];
+
+console.log("FUNCIONÁRIOS SEM AUMENTO:");
+for (let i = 0; i < 5; i++) {
+    const tempoOk = tempos[i] > 5;
+    const salarioOk = salarios[i] < 800;
+    
+    if (!tempoOk && !salarioOk) {
+        console.log("• " + funcionarios[i]);
+    }
+}
+
+console.log("\nFUNCIONÁRIOS COM AUMENTO:");
+for (let i = 0; i < 5; i++) {
+    const tempoOk = tempos[i] > 5;
+    const salarioOk = salarios[i] < 800;
+    
+    if (tempoOk || salarioOk) {
+        let novoSalario = salarios[i];
+        let percentual = 0;
+        
+        if (tempoOk && salarioOk) {
+            novoSalario = salarios[i] * 1.35;
+            percentual = 35;
+        } else if (tempoOk) {
+            novoSalario = salarios[i] * 1.25;
+            percentual = 25;
+        } else if (salarioOk) {
+            novoSalario = salarios[i] * 1.15;
+            percentual = 15;
+        }
+        
+        console.log(
+            funcionarios[i] + ": R$ " + 
+            salarios[i].toFixed(2) + " → R$ " + 
+            novoSalario.toFixed(2) + " (" + percentual + "%)"
+        );
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

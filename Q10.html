@@ -1,0 +1,85 @@
+<script>
+
+
+const num = [5, 12, 4, 7, 10, 3, 2, 6, 23, 16];
+
+const divis = [3, 11, 5, 8, 2];
+
+
+console.log("Num " + num.join(" "));
+console.log("    " + num.map((_, i) => i + 1).join(" "));
+console.log("Divis " + divis.join(" "));
+console.log("    " + divis.map((_, i) => i + 1).join(" "));
+console.log("");
+
+for (let i = 0; i < num.length; i++) {
+    const numero = num[i];
+    let divisoresEncontrados = [];
+
+    for (let j = 0; j < divis.length; j++) {
+        const divisor = divis[j];
+        
+
+        if (divisor !== 0 && numero % divisor === 0) {
+            divisoresEncontrados.push(`Divisível por ${divisor} na posição ${j + 1}`);
+        }
+    }
+    
+ 
+    console.log(`Número ${numero}`);
+    
+    if (divisoresEncontrados.length > 0) {
+        divisoresEncontrados.forEach(msg => console.log(msg));
+    } else {
+        console.log("Não possui divisores no segundo vetor");
+    }
+    
+    console.log("");
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

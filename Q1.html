@@ -1,0 +1,65 @@
+<script>
+
+
+// Vetores para armazenar modelos e consumo
+let modelos = ["Fusca", "Gol", "Vectra", "Civic", "Corolla"];
+let consumo = [12, 14, 9, 15, 13]; 
+
+// Encontrar o carro mais econômico
+let indiceMaisEconomico = 0;
+let maiorConsumo = consumo[0];
+
+for (let i = 1; i < consumo.length; i++) {
+    if (consumo[i] > maiorConsumo) {
+        maiorConsumo = consumo[i];
+        indiceMaisEconomico = i;
+    }
+}
+
+// Calcular consumo para 1000 km
+const consumo1000km = [];
+for (let i = 0; i < consumo.length; i++) {
+    consumo1000km.push((1000 / consumo[i]).toFixed(2));
+}
+
+// Exibir resultados
+console.log("=== COMPARAÇÃO DE CONSUMO DE CARROS ===");
+console.log("\nCarro mais econômico:");
+console.log(`Modelo: ${modelos[indiceMaisEconomico]}`);
+console.log(`Consumo: ${consumo[indiceMaisEconomico]} km/l`);
+
+console.log("\nConsumo para 1000 km:");
+for (let i = 0; i < modelos.length; i++) {
+    console.log(`${modelos[i]}: ${consumo1000km[i]} litros`);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

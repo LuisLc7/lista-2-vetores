@@ -1,0 +1,84 @@
+<script>
+
+
+
+
+const produtos = ["Notebook", "Smartphone", "Tablet", "Monitor", "Teclado", "Mouse", "Headphone", "Webcam", "Impressora", "SSD"];
+const codigos = [1001, 2002, 3003, 4004, 5005, 6006, 7007, 8008, 9009, 10010];
+const precos = [2500, 1200, 800, 900, 450, 300, 1500, 350, 1200, 600];
+
+console.log("PRODUTOS COM AUMENTO:");
+console.log("Nome\t\tCódigo\tPreço\t\tNovo Preço\t%Aumento");
+
+for (let i = 0; i < 10; i++) {
+    const codigoPar = codigos[i] % 2 === 0;
+    const precoAlto = precos[i] > 1000;
+    
+    let novoPreco = precos[i];
+    let percentual = 0;
+    
+    if (codigoPar && precoAlto) {
+        novoPreco = precos[i] * 1.20;
+        percentual = 20;
+    } else if (codigoPar) {
+        novoPreco = precos[i] * 1.15;
+        percentual = 15;
+    } else if (precoAlto) {
+        novoPreco = precos[i] * 1.10;
+        percentual = 10;
+    }
+    
+    if (percentual > 0) {
+        console.log(
+            produtos[i] + "\t\t" + 
+            codigos[i] + "\t" + 
+            "R$ " + precos[i].toFixed(2) + "\t" + 
+            "R$ " + novoPreco.toFixed(2) + "\t" + 
+            percentual + "%"
+        );
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

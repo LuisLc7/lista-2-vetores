@@ -1,0 +1,54 @@
+<script>
+
+
+const nomesAlunos = ["Ana", "Carlos", "Maria", "João", "Paula", "Pedro", "Lucia"];
+const mediasAlunos = [8.5, 6.2, 9.0, 4.8, 7.3, 5.9, 6.8];
+
+
+let melhorAluno = nomesAlunos[0];
+let melhorMedia = mediasAlunos[0];
+
+for (let i = 1; i < 7; i++) {
+    if (mediasAlunos[i] > melhorMedia) {
+        melhorMedia = mediasAlunos[i];
+        melhorAluno = nomesAlunos[i];
+    }
+}
+
+console.log("Melhor aluno: " + melhorAluno + " - Média: " + melhorMedia.toFixed(1));
+
+
+console.log("\nAlunos em exame final:");
+for (let i = 0; i < 7; i++) {
+    if (mediasAlunos[i] < 7) {
+        const notaMinima = (10 - mediasAlunos[i]).toFixed(1);
+        console.log(nomesAlunos[i] + " precisa de " + notaMinima + " no exame");
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

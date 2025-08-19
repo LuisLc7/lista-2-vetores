@@ -1,0 +1,64 @@
+<script>
+
+
+
+let numeros = [7, 4, 13, 8, 2, 9, 17, 15, 11];
+let primosEncontrados = [];
+let posicoesPrimos = [];
+
+for (let i = 0; i < numeros.length; i++) {
+    const n = numeros[i];
+    let primo = true;
+    
+    if (n < 2) {
+        primo = false;
+    } else {
+        for (let j = 2; j <= Math.sqrt(n); j++) {
+            if (n % j === 0) {
+                primo = false;
+                break;
+            }
+        }
+    }
+    
+    if (primo) {
+        primosEncontrados.push(n);
+        posicoesPrimos.push(i);
+    }
+}
+
+
+console.log("VETOR: " + numeros);
+console.log("PRIMOS: " + primosEncontrados);
+console.log("POSIÇÕES: " + posicoesPrimos);
+
+console.log("\nDETALHES:");
+for (let i = 0; i < primosEncontrados.length; i++) {
+    console.log("Nº " + primosEncontrados[i] + " na posição " + posicoesPrimos[i]);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
